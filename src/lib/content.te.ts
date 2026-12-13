@@ -23,16 +23,25 @@ export const te: Content = {
     location: "ఆంధ్రప్రదేశ్, భారతదేశం",
     addressLines,
     registeredAddress: addressLines.join(", "),
+    officeLines: [
+      "రజనీగంధ కాంప్లెక్స్, మెట్రో పిల్లర్ నం. 1563 దగ్గర",
+      "దిల్‌సుఖ్‌నగర్, హైదరాబాద్ - 500060",
+      "భారతదేశం",
+    ],
   },
 
   navLinks: [
     { label: "హోమ్", href: "#top" },
-    { label: "ఎలా పనిచేస్తుంది", href: "#how-it-works" },
-    { label: "ఫీచర్లు", href: "#features" },
+    { label: "టెక్నాలజీలు", href: "/te/about/" },
+    {
+      label: "మొబైల్ యాప్",
+      children: [
+        { label: "ఫీచర్లు", href: "#features" },
+        { label: "ఎలా పనిచేస్తుంది", href: "#how-it-works" },
+      ],
+    },
     { label: "ఎవరి కోసం", href: "#audience" },
-    { label: "రోడ్‌మ్యాప్", href: "#roadmap" },
     { label: "ప్రశ్నలు", href: "#faq" },
-    { label: "మా గురించి", href: "/te/about/" },
   ],
 
   hero: {
@@ -351,7 +360,6 @@ export const te: Content = {
     product: [
       { label: "ఎలా పనిచేస్తుంది", href: "/te/#how-it-works" },
       { label: "ఫీచర్లు", href: "/te/#features" },
-      { label: "రోడ్‌మ్యాప్", href: "/te/#roadmap" },
       { label: "తరచూ అడిగే ప్రశ్నలు", href: "/te/#faq" },
     ],
     resources: [
@@ -379,6 +387,7 @@ export const te: Content = {
       languageLabel: "భాష",
     },
     footer: {
+      blurb: "ఆక్వా రైతుల కోసం Aqua Astra",
       product: "ఉత్పత్తి",
       industryBodies: "పరిశ్రమ సంస్థలు",
       legal: "చట్టపరమైనవి",

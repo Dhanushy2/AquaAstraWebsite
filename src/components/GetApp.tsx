@@ -107,20 +107,31 @@ export default function GetApp({ lang = "en" }: { lang?: Lang }) {
 
       {/* Get in touch. */}
       <div className="mt-6 grid gap-4 sm:grid-cols-3">
-        <ContactTile label={t.email} href={`mailto:${site.email}`} icon={<EmailIcon />}>
-          {site.email}
+        {/* Two addresses, so the tile itself isn't a link; each address is. */}
+        <ContactTile label={t.email} icon={<EmailIcon />}>
+          {site.emails.map((email) => (
+            <a key={email} href={`mailto:${email}`} className="block hover:text-teal-ink hover:underline">
+              {email}
+            </a>
+          ))}
         </ContactTile>
         <ContactTile label={t.phone} href={phoneHref} icon={<PhoneIcon />}>
           {site.phone}
         </ContactTile>
         <ContactTile label={t.basedIn} icon={<PinIcon />}>
-          <address className="not-italic">
-            {site.addressLines.map((line) => (
-              <span key={line} className="block">
-                {line}
-              </span>
-            ))}
-          </address>
+          {/* Hyderabad office first, then the registered address in Arthamuru, split by a hairline. */}
+          {[site.officeLines, site.addressLines].map((lines, i) => (
+            <address
+              key={lines[0]}
+              className={`not-italic ${i > 0 ? "mt-3 border-t border-hairline pt-3" : ""}`}
+            >
+              {lines.map((line) => (
+                <span key={line} className="block">
+                  {line}
+                </span>
+              ))}
+            </address>
+          ))}
         </ContactTile>
       </div>
     </Section>

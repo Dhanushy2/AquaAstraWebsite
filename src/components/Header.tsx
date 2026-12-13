@@ -46,15 +46,54 @@ export default function Header({
           </a>
 
           <nav className={`hidden items-center ${te ? "gap-3.5 xl:flex" : "gap-3 lg:flex xl:gap-6"}`} aria-label={ui.header.primaryNav}>
-            {navLinks.map((link) => (
-              <a
-                key={link.href}
-                href={to(link.href)}
-                className="whitespace-nowrap text-sm font-medium text-ink-muted transition-colors hover:text-teal-ink"
-              >
-                {link.label}
-              </a>
-            ))}
+            {navLinks.map((item) =>
+              "children" in item ? (
+                // Opens on hover or keyboard focus, so it needs no JavaScript; the
+                // panel's top padding bridges the gap so the pointer can reach it.
+                <div key={item.label} className="group relative">
+                  <button
+                    type="button"
+                    aria-haspopup="true"
+                    className="flex items-center gap-1 whitespace-nowrap text-sm font-medium text-ink-muted transition-colors hover:text-teal-ink group-focus-within:text-teal-ink"
+                  >
+                    {item.label}
+                    <svg
+                      className="h-3.5 w-3.5 transition-transform group-hover:rotate-180 group-focus-within:rotate-180"
+                      viewBox="0 0 24 24"
+                      fill="none"
+                      stroke="currentColor"
+                      strokeWidth={2}
+                      strokeLinecap="round"
+                      strokeLinejoin="round"
+                      aria-hidden="true"
+                    >
+                      <path d="m6 9 6 6 6-6" />
+                    </svg>
+                  </button>
+                  <div className="invisible absolute left-1/2 top-full -translate-x-1/2 pt-3 opacity-0 transition-opacity group-hover:visible group-hover:opacity-100 group-focus-within:visible group-focus-within:opacity-100">
+                    <div className="w-48 rounded-2xl border border-hairline bg-white p-2 shadow-xl shadow-ink/5">
+                      {item.children.map((link) => (
+                        <a
+                          key={link.href}
+                          href={to(link.href)}
+                          className="block whitespace-nowrap rounded-xl px-4 py-2.5 text-sm font-medium text-ink-muted transition-colors hover:bg-brand-50 hover:text-teal-ink"
+                        >
+                          {link.label}
+                        </a>
+                      ))}
+                    </div>
+                  </div>
+                </div>
+              ) : (
+                <a
+                  key={item.href}
+                  href={to(item.href)}
+                  className="whitespace-nowrap text-sm font-medium text-ink-muted transition-colors hover:text-teal-ink"
+                >
+                  {item.label}
+                </a>
+              ),
+            )}
           </nav>
 
           <div className="flex shrink-0 items-center gap-2 sm:gap-3">
@@ -104,15 +143,32 @@ export default function Header({
               </summary>
 
               <div className="absolute right-0 top-12 w-60 rounded-2xl border border-hairline bg-white p-2 shadow-xl shadow-ink/5">
-                {navLinks.map((link) => (
-                  <a
-                    key={link.href}
-                    href={to(link.href)}
-                    className="block rounded-xl px-4 py-2.5 text-sm font-medium text-ink-muted transition-colors hover:bg-brand-50 hover:text-teal-ink"
-                  >
-                    {link.label}
-                  </a>
-                ))}
+                {navLinks.map((item) =>
+                  "children" in item ? (
+                    <div key={item.label}>
+                      <p className="px-4 pb-1 pt-2.5 text-xs font-semibold uppercase tracking-wider text-ink-faint">
+                        {item.label}
+                      </p>
+                      {item.children.map((link) => (
+                        <a
+                          key={link.href}
+                          href={to(link.href)}
+                          className="block rounded-xl py-2.5 pl-7 pr-4 text-sm font-medium text-ink-muted transition-colors hover:bg-brand-50 hover:text-teal-ink"
+                        >
+                          {link.label}
+                        </a>
+                      ))}
+                    </div>
+                  ) : (
+                    <a
+                      key={item.href}
+                      href={to(item.href)}
+                      className="block rounded-xl px-4 py-2.5 text-sm font-medium text-ink-muted transition-colors hover:bg-brand-50 hover:text-teal-ink"
+                    >
+                      {item.label}
+                    </a>
+                  ),
+                )}
                 <a
                   href={to("#get-app")}
                   className="mt-1 block rounded-xl bg-brand-600 px-4 py-2.5 text-center text-sm font-semibold text-white transition-colors hover:bg-brand-700"

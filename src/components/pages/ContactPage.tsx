@@ -30,7 +30,13 @@ export default function ContactPage({ lang }: { lang: Lang }) {
 
       <LegalSection title={t.getInTouch}>
         <p>
-          {t.email} <LegalLink href={`mailto:${site.email}`}>{site.email}</LegalLink>
+          {t.email}{" "}
+          {site.emails.map((email, i) => (
+            <span key={email}>
+              {i > 0 && <br />}
+              <LegalLink href={`mailto:${email}`}>{email}</LegalLink>
+            </span>
+          ))}
         </p>
         <p>
           {t.phone} <LegalLink href={`tel:${site.phone.replace(/\s+/g, "")}`}>{site.phone}</LegalLink>

@@ -1,4 +1,5 @@
 import type { CSSProperties } from "react";
+import AstraA from "@/components/AstraA";
 import Footer from "@/components/Footer";
 import Header from "@/components/Header";
 import Icon from "@/components/Icon";
@@ -8,6 +9,9 @@ import { getContent } from "@/lib/content-i18n";
 import type { Lang } from "@/lib/i18n";
 
 export const aboutPath = "/about/";
+
+/** The company name's gold, top to bottom; shared by the text and its drawn "A". */
+const gold = ["#fdeba8", "#f5c94e", "#e2aa38"];
 
 export function aboutMeta(lang: Lang) {
   const { ui } = getContent(lang);
@@ -76,7 +80,7 @@ export default function AboutPage({ lang }: { lang: Lang }) {
 
         {/* 1 — software for the aqua industry, its top edge masked to a wave. */}
         <section
-          className="relative overflow-hidden pb-20 pt-28 sm:pb-28 sm:pt-36"
+          className="relative overflow-hidden pb-20 pt-24 sm:pb-28 sm:pt-28"
           style={{
             backgroundImage: "linear-gradient(135deg, #12466f 0%, #0a63a3 50%, #007acc 100%)",
             ...waveTop,
@@ -87,6 +91,13 @@ export default function AboutPage({ lang }: { lang: Lang }) {
             className="pointer-events-none absolute -right-32 -top-32 h-96 w-96 rounded-full bg-brand-500/20 blur-3xl"
           />
           <Container className="relative">
+            {/* The company name, just under the wave, in gold: light at the top,
+                deepening down the letters, and still bright enough to read on the blue.
+                The roomier line height keeps the descenders inside the clipped gradient. */}
+            <p className="mb-10 whitespace-nowrap bg-gradient-to-b from-[#fdeba8] via-[#f5c94e] to-[#e2aa38] bg-clip-text text-center text-[min(1.7rem,7vw)] font-semibold leading-[1.3] tracking-wide text-transparent drop-shadow-md sm:mb-14 sm:text-4xl lg:text-5xl">
+              Aqua <AstraA gradient={gold} />stra Technologies
+            </p>
+
             {/* A size container, so the one-line headline can scale with its width. */}
             <div className="@container">
               <p className="mb-3 text-xs font-semibold uppercase tracking-[0.18em] text-brand-100">

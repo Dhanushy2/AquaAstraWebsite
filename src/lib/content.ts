@@ -6,10 +6,19 @@
  */
 
 export type NavLink = { label: string; href: string };
+/** A top-level nav entry: a link, or a labelled group of links shown as a dropdown. */
+export type NavItem = NavLink | { label: string; children: NavLink[] };
 
 const addressLines = [
   "6-137, 1st Floor, Arthamuru, Bantumilli",
   "Krishna, Andhra Pradesh 521369",
+  "India",
+] as const;
+
+/** Where we work from, shown as "Based in"; the registered address above stays on the legal pages. */
+const officeLines = [
+  "Rajanigandha Complex, Near Metro Pillar No. 1563",
+  "Dilsukhnagar, Hyderabad - 500060",
   "India",
 ] as const;
 
@@ -20,25 +29,33 @@ export const site = {
   tagline: "AI-powered shrimp aquaculture assistant",
   description:
     "Aqua Astra turns shrimp pond laboratory reports into clear health scores, plain-language explanations and actionable recommendations — in English and Telugu.",
-  email: "aquaastraenterprises@gmail.com",
+  /** The address used inside sentences (legal pages). */
+  email: "aquaastratechnologies@gmail.com",
+  /** Every address, in the order they're listed (footer, contact tiles, contact page). */
+  emails: ["aquaastraenterprises@gmail.com", "aquaastratechnologies@gmail.com"],
   phone: "+91 79894 67777",
   location: "Andhra Pradesh, India",
   addressLines,
   registeredAddress: addressLines.join(", "),
+  officeLines,
   androidPackage: "com.aquaastra.aqua_astra",
   /** The app is live on Google Play. */
   playStoreUrl: "https://play.google.com/store/apps/details?id=com.aquaastra.aqua_astra",
   url: "https://aquaastra.in",
 } as const;
 
-export const navLinks: NavLink[] = [
+export const navLinks: NavItem[] = [
   { label: "Home", href: "#top" },
-  { label: "How it works", href: "#how-it-works" },
-  { label: "Features", href: "#features" },
+  { label: "Technologies", href: "/about/" },
+  {
+    label: "Mobile App",
+    children: [
+      { label: "Features", href: "#features" },
+      { label: "How it works", href: "#how-it-works" },
+    ],
+  },
   { label: "Who it is for", href: "#audience" },
-  { label: "Roadmap", href: "#roadmap" },
   { label: "FAQ", href: "#faq" },
-  { label: "About Us", href: "/about/" },
 ];
 
 export const hero = {
@@ -394,7 +411,6 @@ export const footerLinks = {
   product: [
     { label: "How it works", href: "/#how-it-works" },
     { label: "Features", href: "/#features" },
-    { label: "Roadmap", href: "/#roadmap" },
     { label: "FAQ", href: "/#faq" },
   ],
   resources: [
@@ -427,6 +443,8 @@ export const ui = {
     languageLabel: "Language",
   },
   footer: {
+    /** The line under the footer logo; the fuller site.description stays for search results. */
+    blurb: "Aqua Astra for Aqua Culture Farmers",
     product: "Product",
     industryBodies: "Industry bodies",
     legal: "Legal",

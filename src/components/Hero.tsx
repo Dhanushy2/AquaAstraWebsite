@@ -51,6 +51,11 @@ export default function Hero({ lang = "en" }: { lang?: Lang }) {
         ]}
       />
 
+      {/* The company name, pinned over the top of every slide. */}
+      <p className="pointer-events-none absolute inset-x-0 top-0 z-10 py-3 text-center text-2xl font-semibold tracking-wide text-white drop-shadow-md sm:text-3xl lg:text-4xl">
+        Aqua Astra Enterprises
+      </p>
+
       {/* Highlight band sits on the wave, half in each colour. */}
       <Container className="relative pb-16">
         <dl className="grid grid-cols-2 gap-px overflow-hidden rounded-2xl border border-white/15 bg-white/15 lg:grid-cols-4">
@@ -110,7 +115,7 @@ function HeroPoster({
       {/* A size container, so the frame can be as large as fits both ways:
           the full width, or the full height (less 9rem for the caption below
           lg) times the picture's aspect ratio, whichever is smaller. */}
-      <div className="absolute inset-0 px-4 pb-20 pt-6 sm:px-8 lg:px-10 lg:pb-24 lg:pt-10">
+      <div className="absolute inset-0 px-4 pb-20 pt-6 sm:px-8 lg:px-10 lg:pb-24 lg:pt-20">
         {/* Below lg the panel is far taller than the screen, so the group
             sits near the top of the first screen instead of mid-panel. */}
         <div className="flex h-full w-full flex-col items-center justify-start pt-[10svh] [container-type:size] lg:justify-center lg:pt-0">
@@ -235,7 +240,7 @@ function HeroAppSteps({ lang }: { lang: Lang }) {
         <div className="absolute inset-0 bg-gradient-to-b from-teal-deep/92 to-teal-deep/80" />
       </div>
 
-      <Container className="relative pb-24 pt-14 sm:pt-16 lg:pb-28">
+      <Container className="relative pb-24 pt-16 sm:pt-20 lg:pb-28">
         <div className="mx-auto max-w-2xl text-center">
           <p className="inline-flex items-center rounded-full border border-white/25 bg-white/10 px-4 py-1.5 text-xs font-medium tracking-wide text-white/90">
             {appWalkthrough.eyebrow}

@@ -17,14 +17,20 @@ export default function Footer({ lang = "en" }: { lang?: Lang }) {
               </span>
             </div>
             <p className="mt-4 max-w-xs text-sm leading-relaxed text-ink-muted">
-              {site.description}
+              {ui.footer.blurb}
             </p>
-            <a
-              href={`mailto:${site.email}`}
-              className="mt-4 inline-block text-sm font-medium text-teal-ink underline decoration-brand-200 underline-offset-4"
-            >
-              {site.email}
-            </a>
+            <ul className="mt-4 space-y-1.5">
+              {site.emails.map((email) => (
+                <li key={email}>
+                  <a
+                    href={`mailto:${email}`}
+                    className="text-sm font-medium text-teal-ink underline decoration-brand-200 underline-offset-4"
+                  >
+                    {email}
+                  </a>
+                </li>
+              ))}
+            </ul>
           </div>
 
           <FooterColumn title={ui.footer.product} links={footerLinks.product} />
